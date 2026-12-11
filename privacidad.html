@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad · VisionWarden</title>
+  <meta name="description" content="Cómo VisionWarden utiliza los datos de Google, protege la autorización de Gmail y conserva los datos locales de su aplicación Windows.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://lucianogonzalezr.github.io/privacidad.html">
+  <link rel="icon" href="assets/visionwarden-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="VisionWarden, inicio"><img src="assets/visionwarden-mark.svg" width="44" height="44" alt=""><span>VisionWarden<small>Vision-based fall detection</small></span></a>
+    <nav aria-label="Navegación principal"><a href="./#correo">Conexión con Google</a><a href="privacidad.html" aria-current="page">Privacidad</a></nav>
+  </header>
+  <main id="contenido" class="shell document">
+    <p class="eyebrow">DATOS Y AUTORIZACIÓN</p>
+    <h1>Política de privacidad</h1>
+    <p class="document-intro">Información sobre la aplicación instalada, su conexión con Google y el tratamiento de los datos operativos de VisionWarden.</p>
+    <nav class="contents" aria-label="Contenido de la política"><p>En esta página</p><a href="#privacy-google">Permisos de Google</a><a href="#privacy-storage">Almacenamiento</a><a href="#privacy-sharing">Envíos</a><a href="#privacy-retention">Conservación y eliminación</a></nav>
+<p class="policy-updated">Última actualización: <time datetime="2026-12-11">11 de diciembre de 2026</time>.</p>
+
+<section aria-labelledby="privacy-scope">
+  <h2 id="privacy-scope">Alcance y contacto</h2>
+  <p>Esta política describe la aplicación de escritorio VisionWarden para Windows y su integración opcional con Google para enviar notificaciones. VisionWarden es un proyecto académico de detección asistida de posibles caídas mediante cámaras y visión por computadora. El procesamiento de video se realiza en el equipo donde está instalada la aplicación.</p>
+  <p>Las consultas sobre el proyecto y el tratamiento de datos pueden dirigirse a <a href="mailto:visionwarden.uade@gmail.com">visionwarden.uade@gmail.com</a>. Los datos operativos locales se gestionan desde la instalación del usuario; este contacto no proporciona acceso remoto automático a ellos.</p>
+</section>
+
+<section aria-labelledby="privacy-google">
+  <h2 id="privacy-google">Qué autorización solicitamos a Google</h2>
+  <p>Vincular una cuenta remitente es voluntario. Google permite elegir la cuenta y autorizar a VisionWarden en el navegador. La aplicación no solicita ni guarda la contraseña de Google. La cuenta autorizada envía los mensajes; la dirección que recibe las alertas se configura por separado y puede pertenecer a otro proveedor.</p>
+  <ul>
+    <li><code>openid</code> y <code>userinfo.email</code>: confirmar la dirección de correo verificada y el identificador de la cuenta autorizada.</li>
+    <li><code>gmail.send</code>: enviar alertas y correos de prueba desde esa cuenta mediante Gmail API.</li>
+  </ul>
+  <p>No solicitamos permisos para leer la bandeja, consultar contactos, leer mensajes existentes ni acceder a archivos de Google Drive. Los datos obtenidos de Google se usan para identificar el remitente, mantener la autorización y enviar los mensajes configurados. No se venden, no se emplean para publicidad ni para entrenar modelos de inteligencia artificial.</p>
+  <p>El uso y la transferencia de información recibida de las API de Google se limitan a estas funciones y se ajustan a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos sus requisitos de uso limitado.</p>
+</section>
+
+<section aria-labelledby="privacy-storage">
+  <h2 id="privacy-storage">Qué se guarda en el equipo</h2>
+  <p>La autorización de renovación de Google se conserva en el Administrador de credenciales de Windows del usuario de la instalación. El token de acceso temporal y los valores transitorios de autorización se mantienen en memoria. Los tokens no se incorporan a la base SQLite, a los logs operativos ni al instalador.</p>
+  <p>SQLite conserva la dirección del remitente, su identificador de cuenta de Google, el estado de la conexión, fechas de conexión y actualización, un código de error cuando corresponde y una referencia a la credencial protegida. También guarda el destinatario elegido y los ajustes de la aplicación. Los metadatos de SQLite no están cifrados por VisionWarden; la protección del equipo y del usuario de Windows sigue siendo necesaria.</p>
+  <p>La configuración local de cámaras incluye nombre, ubicación indicada por el operador y parámetros de conexión. Las contraseñas RTSP configuradas por la aplicación se guardan mediante el Administrador de credenciales de Windows. El historial de eventos contiene cámara asociada, fecha y hora, confianza del detector cuando está disponible, estado, duración y fechas de reconocimiento de la alerta por el operador, resolución y cambios de estado.</p>
+</section>
+
+<section aria-labelledby="privacy-video">
+  <h2 id="privacy-video">Video, detección y diagnóstico</h2>
+  <p>En el funcionamiento operativo descrito aquí, los frames, las poses y el seguimiento se procesan en memoria para mostrar video y analizar posibles caídas. VisionWarden no crea una grabación permanente de imágenes o video ni archivos con los keypoints completos o el vector de características del modelo. Las herramientas de investigación y captura de datasets no forman parte de este flujo de la aplicación de escritorio.</p>
+  <p>Por defecto se escriben logs técnicos locales con fechas, códigos de funcionamiento y, cuando corresponde, el ID de cámara. No incluyen contraseñas, tokens, direcciones de correo ni el contenido de los mensajes. Un modo diagnóstico activado expresamente añade CSV con IDs temporales de seguimiento, tiempos, probabilidades, medidas derivadas de pose, métricas de rendimiento y correlación entre cámara, sesión y evento. Estos registros pueden describir actividad de personas y no se consideran anónimos.</p>
+  <p>Las grabaciones o servicios propios de una cámara, un NVR o su proveedor son independientes de VisionWarden y dependen de la configuración de esos productos.</p>
+</section>
+
+<section aria-labelledby="privacy-sharing">
+  <h2 id="privacy-sharing">Qué se envía fuera del equipo</h2>
+  <p>Al autorizar la cuenta, la aplicación se comunica con Google para identificar el remitente, obtener o renovar su autorización y realizar el envío. Cuando hay un destinatario configurado, el correo de una alerta puede incluir nombre y ubicación de la cámara, fecha y hora, confianza del detector e ID del evento. Los correos de prueba se identifican como pruebas y no representan una caída.</p>
+  <p>Google recibe el mensaje para enviarlo y el proveedor del destinatario lo recibe para entregarlo. La integración no adjunta imágenes de cámaras, video, keypoints ni trayectorias; el mensaje puede incluir únicamente el logo de VisionWarden como imagen de marca. Las alertas y los correos ya enviados quedan sujetos también a los controles y políticas de las cuentas de correo que los procesan y reciben.</p>
+  <p>La aplicación descrita no incorpora un envío automático del historial, del video o de los logs a un servidor de VisionWarden. Si el usuario decide compartir archivos para soporte o investigación, esa acción debe evaluarse y autorizarse por separado.</p>
+</section>
+
+<section aria-labelledby="privacy-retention">
+  <h2 id="privacy-retention">Conservación y eliminación</h2>
+  <ul>
+    <li><strong>Cuenta y ajustes:</strong> se conservan mientras estén configurados. La autorización de renovación se mantiene protegida por Windows hasta que se sustituye o se elimina localmente; Google también puede revocarla o invalidarla.</li>
+    <li><strong>Eventos:</strong> se eliminan automáticamente cuando tienen al menos 60 días desde su detección y un cierre explícito válido. Los pendientes se conservan hasta su cierre y no tienen un vencimiento automático de 60 días.</li>
+    <li><strong>Logs administrados:</strong> la configuración predeterminada conserva hasta siete días y aplica un tope global de 64 MiB; el tamaño puede producir una eliminación anterior. La limpieza se realiza mientras la aplicación está activa.</li>
+    <li><strong>Copias locales de migración:</strong> pueden contener los metadatos de SQLite, incluidos datos anteriores del remitente, y tienen una conservación administrada de hasta siete días. Se retiran antes de purgar eventos que pudieran permanecer en esas copias.</li>
+  </ul>
+  <p>En el asistente de correo, la acción de desconectar elimina la configuración activa del remitente e intenta revocar el permiso en Google. La revocación remota puede no completarse si Google no está disponible. También se puede retirar el acceso de VisionWarden desde los controles de conexiones y aplicaciones de la cuenta de Google.</p>
+  <p>Quitar el destinatario detiene las notificaciones automáticas por correo, pero no elimina por sí solo la autorización del remitente. El restablecimiento operativo confirmado elimina la configuración, las cámaras, el historial, los logs y las copias administradas, y programa la eliminación de las credenciales propias de la aplicación. Este restablecimiento y la opción de continuar sin correo limpian la autorización local, sin ejecutar una revocación remota en Google.</p>
+  <p>Si Windows impide eliminar un archivo o una credencial, la aplicación conserva referencias pendientes para reintentar la limpieza. No se garantiza el plazo de eliminación mientras persista ese impedimento. Desinstalar VisionWarden conserva los datos operativos y las credenciales para permitir una reinstalación; no equivale a restablecerlos. Ninguna de estas acciones borra correos ya enviados, copias externas o grabaciones de terceros, ni garantiza un borrado forense del dispositivo.</p>
+</section>
+
+<section aria-labelledby="privacy-website">
+  <h2 id="privacy-website">Visitas a estas páginas informativas</h2>
+  <p>Estas páginas informativas se publican mediante GitHub Pages. Su código no incorpora formularios ni analítica propia y no conecta con las cámaras o con la instalación local de VisionWarden. Al visitar el sitio, GitHub registra y almacena la dirección IP del visitante con fines de seguridad, incluso si no ha iniciado sesión en GitHub. Este tratamiento corresponde al alojamiento web y es independiente de los datos locales y de la autorización de Gmail de la aplicación.</p>
+  <p>Más información en la <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">documentación de GitHub Pages</a> y en la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a>.</p>
+</section>
+
+<section aria-labelledby="privacy-changes">
+  <h2 id="privacy-changes">Cambios en esta política</h2>
+  <p>La fecha de esta página identifica su versión. Si se modifica el uso de los datos de Google o se requieren permisos adicionales, debe actualizarse esta información y comunicarse el cambio antes de aplicar el nuevo tratamiento, solicitando la autorización correspondiente.</p>
+</section>
+
+  </main>
+  <footer class="site-footer shell"><span>VisionWarden · Prototipo académico</span><a href="./">Volver al inicio</a><a href="mailto:visionwarden.uade@gmail.com">Contacto del proyecto</a></footer>
+</body>
+</html>

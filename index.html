@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionWarden · Detección asistida de caídas</title>
+  <meta name="description" content="VisionWarden es una aplicación de escritorio Windows para monitoreo local de cámaras IP, detección asistida de caídas y avisos por correo autorizados con Google.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://lucianogonzalezr.github.io/">
+  <link rel="icon" href="assets/visionwarden-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="VisionWarden, inicio"><img src="assets/visionwarden-mark.svg" width="44" height="44" alt=""><span>VisionWarden<small>Vision-based fall detection</small></span></a>
+    <nav aria-label="Navegación principal"><a href="#correo">Conexión con Google</a><a href="privacidad.html">Privacidad</a></nav>
+  </header>
+  <main id="contenido">
+    <section class="hero shell" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">APLICACIÓN DE ESCRITORIO · WINDOWS</p>
+        <h1 id="titulo">Monitoreo local.<br><span>Alertas para actuar.</span></h1>
+        <p class="lead">VisionWarden permite observar cámaras IP y detectar posibles caídas mediante análisis de pose y un clasificador de aprendizaje automático. Cada alerta requiere verificación humana.</p>
+        <p class="muted">Prototipo académico. El video y el análisis se procesan en el equipo donde se instala la aplicación.</p>
+        <div class="actions"><a class="button primary" href="#correo">Cómo se envían las alertas</a><a class="button secondary" href="privacidad.html">Leer la política de privacidad</a></div>
+      </div>
+      <aside class="flow-panel" aria-label="Flujo de una notificación">
+        <p class="eyebrow">DEL EQUIPO AL DESTINATARIO</p>
+        <div class="flow-step"><span class="flow-icon" aria-hidden="true">PC</span><div><h2>VisionWarden en Windows</h2><p>Captura y detección local.<br>Registro del evento en el equipo.</p></div></div>
+        <div class="flow-step"><span class="flow-icon" aria-hidden="true">G</span><div><h2>Gmail autorizado</h2><p>La cuenta elegida envía el aviso<br>mediante Gmail API.</p></div></div>
+        <div class="flow-step"><span class="flow-icon" aria-hidden="true">@</span><div><h2>Correo destinatario</h2><p>Recibe información del evento,<br>sin imágenes ni videos de cámaras.</p></div></div>
+        <p class="flow-note">La cuenta remitente y la dirección destinataria se configuran por separado.</p>
+      </aside>
+    </section>
+    <section class="light-section" aria-labelledby="local">
+      <div class="shell details-grid"><div><p class="eyebrow">EN EL EQUIPO DEL USUARIO</p><h2 id="local">Qué hace la aplicación</h2></div><div class="text-stack"><p>La aplicación instalada recibe video de las cámaras IP configuradas por el usuario. El monitoreo y la detección se controlan desde su interfaz local.</p><p>El historial conserva datos de los eventos, como la cámara asociada, fecha y hora, estado y medidas de la detección. El usuario puede revisar y gestionar los avisos desde la aplicación.</p><p>Esta página es informativa: no muestra cámaras, no permite controlar instalaciones y no conecta con el servicio local del usuario.</p></div></div>
+    </section>
+    <section id="correo" class="shell mail-section" aria-labelledby="google">
+      <div class="section-heading"><p class="eyebrow">CORREO CON AUTORIZACIÓN DEL USUARIO</p><h2 id="google">Qué autoriza la conexión con Google</h2><p class="section-intro">En el asistente de la aplicación, el usuario elige la cuenta de Google que enviará las alertas. El permiso se solicita en la pantalla de Google, a través del navegador del sistema.</p></div>
+      <div class="permission-grid">
+        <article><h3>Confirmar la cuenta</h3><p>Se solicitan <code>openid</code> y <code>userinfo.email</code> para identificar la cuenta y confirmar su dirección remitente.</p></article>
+        <article><h3>Enviar el aviso</h3><p>Se solicita <code>gmail.send</code> para enviar mensajes de alerta y pruebas explícitas. No se solicita permiso para leer la bandeja de entrada.</p></article>
+        <article><h3>Proteger la autorización</h3><p>El permiso de renovación se guarda en el Administrador de credenciales de Windows. VisionWarden no pide ni almacena la contraseña de Google.</p></article>
+      </div>
+      <div class="mail-explainer"><h3>Quién envía y quién recibe</h3><p>La cuenta conectada a Google es la <strong>remitente</strong>. La dirección <strong>destinataria</strong> se guarda por separado en la configuración de detección y puede pertenecer a cualquier proveedor de correo.</p><p>El mensaje incluye información del evento para que la persona responsable pueda verificar la situación. La aplicación no adjunta imágenes ni videos de las cámaras a estos correos.</p><p>El usuario puede retirar el permiso desde su <a href="https://myaccount.google.com/connections">cuenta de Google</a>. El restablecimiento operativo de VisionWarden elimina la autorización local y otros datos según la <a href="privacidad.html#privacy-retention">política de privacidad</a>; no es una operación limitada al correo.</p></div>
+    </section>
+    <section class="contact-section"><div class="shell contact-layout"><div><p class="eyebrow">CONTACTO DEL PROYECTO</p><h2>Consultas sobre VisionWarden<br>y el uso de datos</h2></div><a class="contact-email" href="mailto:visionwarden.uade@gmail.com">visionwarden.uade@gmail.com</a></div></section>
+  </main>
+  <footer class="site-footer shell"><span>VisionWarden · Prototipo académico</span><a href="privacidad.html">Política de privacidad</a></footer>
+</body>
+</html>
